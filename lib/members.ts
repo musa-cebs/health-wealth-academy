@@ -2,14 +2,15 @@ import type { Member } from "@/lib/pocket-coach-prompt";
 
 /**
  * Decides whether a WhatsApp number belongs to a registered distributor.
- * 1) WA_ALLOWLIST (comma-separated 27… numbers) for pilots.
+ * 1) WA_ALLOWLIST and WA_TEST_NUMBERS (comma-separated 27… numbers) for pilots and testers.
  * 2) VENDORAI_MEMBER_URL: Vendor AI looks the number up in the member list and returns
  *    { member_id, name, upline, active } (secured with ACADEMY_API_SECRET).
  */
 export type Access = { ok: true; member: Member } | { ok: false; reason: "not_member" | "error" };
 
 export async function verifyMember(phone: string): Promise<Access> {
-  const allow = (process.env.WA_ALLOWLIST ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  // WA_ALLOWLIST (secret) and WA_TEST_NUMBERS (plain, for testers) are both comma-separated and both grant pilot access.
+  const allow = `${process.env.WA_ALLOWLIST ?? ""},${process.env.WA_TEST_NUMBERS ?? ""}`.split(",").map((s) => s.trim().replace(/^\+/, "")).filter(Boolean);
   if (allow.includes(phone)) return { ok: true, member: { id: "pilot", name: "there" } };
   const url = process.env.VENDORAI_MEMBER_URL;
   const secret = process.env.ACADEMY_API_SECRET;
