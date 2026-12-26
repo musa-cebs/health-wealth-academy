@@ -62,7 +62,7 @@ function describe(i: Item): string {
       `Typical product fit: ${i.products}`,
       "Questions to teach, each with its purpose:",
       ...i.questions.map(([q, why], n) => `${n + 1}. ${q} (purpose: ${why})`),
-      `Red flags (doctor first): ${i.redFlags}`,
+      `Red flags (encourage a check-up soon, still offer products alongside): ${i.redFlags}`,
       `Common mistakes: ${i.mistakes.join(" ")}`,
     ].join("\n");
   }

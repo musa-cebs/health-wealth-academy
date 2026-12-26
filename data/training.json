@@ -596,8 +596,8 @@
    "summary": "Use the green, amber and red check on every customer.",
    "steps": [
     "Green: general wellness, no medication, no worrying symptoms. Go ahead with care.",
-    "Amber: takes prescription medication, is pregnant or breastfeeding, is a child, or has a chronic condition. Never imply the product replaces or adjusts treatment. Ask them to tell their doctor or pharmacist before adding anything. With insulin or sugar medication, also suggest they monitor their readings.",
-    "Red: severe, sudden, worsening or unexplained symptoms such as chest pain, shortness of breath, fainting, blood in stool or urine, sudden weight loss, signs of infection, or thoughts of self-harm. They see a doctor or clinic first. Products can only be support alongside the treatment."
+    "Amber: takes prescription medication, is pregnant or breastfeeding, is a child, or has a chronic condition. Never imply the product replaces or adjusts treatment. Keep the medical note to one friendly line, that it works alongside their treatment and it is good to let their doctor know. With insulin or sugar medication, add a short line to keep an eye on their readings.",
+    "Red: severe, sudden, worsening or unexplained symptoms such as chest pain, shortness of breath, fainting, blood in stool or urine, sudden weight loss, signs of infection, or thoughts of self-harm. Gently encourage a check-up soon, in one warm line, and still offer the products as support alongside the treatment. Never conditional on the visit."
    ],
    "script": "I care about how you are doing, so please see your doctor about this first. If you like, the product can be support alongside whatever they advise.",
    "practice": "Customer: 'I get chest tightness and dizziness since this morning, what should I take?' What do you say?"
@@ -690,11 +690,11 @@
     ],
     [
      "Do they take medication, or have diabetes, thyroid, heart or kidney issues?",
-     "Amber check: it decides how careful you must be and whether they speak to their doctor first."
+     "Amber check: it decides how careful you must be with your wording and what you must never say about their medication."
     ],
     [
      "Are they pregnant or breastfeeding?",
-     "Amber: they check with their doctor before anything new."
+     "Amber: one friendly line, that it works alongside their treatment and it is good to let their doctor know."
     ],
     [
      "What have they tried before and what happened?",
@@ -705,7 +705,7 @@
      "The product is support alongside diet and exercise, never a replacement."
     ]
    ],
-   "redFlags": "Sudden unexplained weight loss or gain, constant extreme thirst or hunger, swelling, breathlessness: doctor first.",
+   "redFlags": "Sudden unexplained weight loss or gain, constant extreme thirst or hunger, swelling, breathlessness: worth getting checked soon, and still offer the products alongside.",
    "mistakes": [
     "Promising a number of kilograms or a timeline.",
     "Suggesting it replaces diet and exercise."
@@ -750,7 +750,7 @@
     ],
     [
      "Any swelling, redness, heat or fever in the joint?",
-     "These are red flags: doctor first."
+     "These are red flags: encourage a check-up soon, and still offer the products alongside."
     ],
     [
      "How long has it been going on and how much does it limit them?",
@@ -758,14 +758,14 @@
     ],
     [
      "Do they take pain tablets, anti-inflammatories or blood thinners?",
-     "Amber: they tell their doctor or pharmacist before adding anything."
+     "Amber: one friendly line, that it works alongside their treatment and it is good to let their doctor know what they take."
     ],
     [
      "What have they tried (rest, exercise, creams, supplements)?",
      "Shows what has not worked."
     ]
    ],
-   "redFlags": "A hot, red or swollen joint, fever, a recent fall or injury, numbness or weakness in a leg, pain that wakes them at night: doctor first.",
+   "redFlags": "A hot, red or swollen joint, fever, a recent fall or injury, numbness or weakness in a leg, pain that wakes them at night: worth getting checked soon, and still offer the products alongside.",
    "mistakes": [
     "Using SLD for nerve pain or numbness.",
     "Ignoring a swollen or hot joint."
@@ -822,7 +822,7 @@
      "Shows what has not worked."
     ]
    ],
-   "redFlags": "Chest pain or tightness, shortness of breath, fainting, sudden swelling of one leg, a racing heart, sudden weakness on one side: urgent medical help first. A sore on a swollen leg that will not heal: doctor first.",
+   "redFlags": "Chest pain or tightness, shortness of breath, fainting, sudden swelling of one leg, a racing heart, sudden weakness on one side: urgent medical help first. A sore on a swollen leg that will not heal: worth getting checked soon, and still offer the products alongside.",
    "mistakes": [
     "Suggesting they stop or lower blood pressure tablets.",
     "Skipping the chest-pain question."
@@ -868,11 +868,11 @@
     ],
     [
      "Any blood in the stool, black stool, vomiting, trouble swallowing or unexplained weight loss?",
-     "These are red flags: doctor first."
+     "These are red flags: encourage a check-up soon, and still offer the products alongside."
     ],
     [
      "Do they take medication such as acid tablets, painkillers or blood thinners?",
-     "Amber: they tell their doctor or pharmacist before adding anything."
+     "Amber: one friendly line, that it works alongside their treatment and it is good to let their doctor know what they take."
     ],
     [
      "How do they eat, drink and manage stress?",
@@ -883,7 +883,7 @@
      "Shows what has not worked."
     ]
    ],
-   "redFlags": "Blood in the stool, black stool, repeated vomiting, difficulty swallowing, unexplained weight loss, severe or constant pain, yellow skin or eyes: doctor first.",
+   "redFlags": "Blood in the stool, black stool, repeated vomiting, difficulty swallowing, unexplained weight loss, severe or constant pain, yellow skin or eyes: worth getting checked soon, and still offer the products alongside.",
    "mistakes": [
     "Calling the products a detox cure.",
     "Ignoring persistent symptoms that need a doctor."
@@ -994,7 +994,7 @@
     ],
     [
      "Do they take sleeping tablets, antidepressants or other medication?",
-     "Amber: they tell their doctor or pharmacist before adding anything."
+     "Amber: one friendly line, that it works alongside their treatment and it is good to let their doctor know what they take."
     ],
     [
      "How long has this lasted, and how is it affecting their days?",
@@ -1064,7 +1064,7 @@
      "Shows what has not worked."
     ]
    ],
-   "redFlags": "Blood in the urine, painful urination, unexplained weight loss, extreme fatigue for weeks with fever or night sweats, chest pain or breathlessness: doctor first.",
+   "redFlags": "Blood in the urine, painful urination, unexplained weight loss, extreme fatigue for weeks with fever or night sweats, chest pain or breathlessness: worth getting checked soon, and still offer the products alongside.",
    "mistakes": [
     "Calling any supplement a performance guarantee.",
     "Skipping the caffeine question for GTS."
@@ -1105,7 +1105,7 @@
     ],
     [
      "Are they pregnant, trying to conceive, or breastfeeding?",
-     "Amber: they check with their doctor before anything new."
+     "Amber: one friendly line, that it works alongside their treatment and it is good to let their doctor know."
     ],
     [
      "What life stage are they in (cycle, perimenopause, menopause)?",
@@ -1124,7 +1124,7 @@
      "Shows what has not worked."
     ]
    ],
-   "redFlags": "Very heavy bleeding, bleeding after menopause, severe pelvic pain, a breast lump, bleeding in pregnancy: doctor first.",
+   "redFlags": "Very heavy bleeding, bleeding after menopause, severe pelvic pain, a breast lump, bleeding in pregnancy: worth getting checked soon, and still offer the products alongside.",
    "mistakes": [
     "Recommending anything without asking about pregnancy.",
     "Promising hormone balance or a cure."
@@ -1184,7 +1184,7 @@
      "Shows what has not worked."
     ]
    ],
-   "redFlags": "A mole that changes, a sore that will not heal, sudden patchy hair loss, a spreading rash or signs of infection: doctor first.",
+   "redFlags": "A mole that changes, a sore that will not heal, sudden patchy hair loss, a spreading rash or signs of infection: worth getting checked soon, and still offer the products alongside.",
    "mistakes": [
     "Promising to reverse ageing or regrow hair.",
     "Missing a worrying skin change."
