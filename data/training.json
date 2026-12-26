@@ -631,11 +631,11 @@
     ],
     [
      "Are they on insulin or sugar tablets such as Metformin?",
-     "This makes it an amber case: the product never replaces medication, they tell their doctor or pharmacist, and they keep an eye on their readings."
+     "This makes it an amber case: the product never replaces medication, one friendly line that it works alongside their treatment, and a short note to keep an eye on their readings."
     ],
     [
      "What are they noticing: crashes after meals, cravings, strong thirst, night-time urination, tingling or burning feet, slow-healing sores?",
-     "Maps the symptom picture. Tingling feet, sores that will not heal or heavy thirst mean a doctor visit first."
+     "Maps the symptom picture. Tingling feet, sores that will not heal or heavy thirst are worth getting checked soon, and you still offer the products alongside."
     ],
     [
      "How long has it been going on and how strong is it day to day?",
@@ -803,7 +803,7 @@
     ],
     [
      "Which medication do they take, especially blood pressure tablets or blood thinners?",
-     "Amber: the product never replaces or adjusts treatment, and they tell their doctor or pharmacist first."
+     "Amber: the product never replaces or adjusts treatment, and one friendly line lets them know to keep their doctor informed."
     ],
     [
      "What are they noticing: swollen feet, cold hands or feet, tiredness, dizziness, breathlessness?",
@@ -933,7 +933,7 @@
     ],
     [
      "Do they have asthma, TB history, or take medication (inhalers, steroids, immune medication)?",
-     "Amber: they tell their doctor or pharmacist first."
+     "Amber: one friendly line, that it works alongside their treatment and it is good to let their doctor know what they take."
     ],
     [
      "Do they smoke, or are they around smoke, dust or damp?",
@@ -1113,7 +1113,7 @@
     ],
     [
      "Do they take contraception, hormone therapy or other medication?",
-     "Amber: they tell their doctor or pharmacist first."
+     "Amber: one friendly line, that it works alongside their treatment and it is good to let their doctor know what they take."
     ],
     [
      "How long has it lasted and how is it affecting their days?",
@@ -1173,7 +1173,7 @@
     ],
     [
      "Do they take medication, are they pregnant or breastfeeding, or do they have a thyroid or iron issue?",
-     "Amber: they tell their doctor or pharmacist first."
+     "Amber: one friendly line, that it works alongside their treatment and it is good to let their doctor know what they take."
     ],
     [
      "What is their daily routine for food, water, sleep and skin care?",
