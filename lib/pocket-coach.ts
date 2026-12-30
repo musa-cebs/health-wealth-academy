@@ -59,6 +59,27 @@ export const isMenuAsk = (t: string) => {
   return /\b(menu|options)\b/i.test(x) && x.split(/\s+/).length <= 8;
 };
 
+/** A plain hello (any greeting, up to a few words): answered like a person, not with the menu. */
+const GREETING = /^(?:hi+|hello+|hey+|hiya|howzit|heita|sawubona|molo|yo|good\s+(?:morning|afternoon|evening|day))(?:\s+(?:again|there|coach|pocket\s*coach|bot|everyone|all|team))*[^\p{L}\p{N}]*$/iu;
+export const isGreeting = (t: string) => t.trim().length <= 32 && GREETING.test(t.trim());
+
+/** A short, warm, natural reply to a greeting. Mentions where we left off if a lesson or drill is open. */
+export function greetingFor(u: WaUser): string {
+  const first = (u.name || "").trim().split(/\s+/)[0];
+  const nn = first && first.toLowerCase() !== "there" ? ` ${first}` : "";
+  if (u.lesson_id) return `Hi again${nn}! We're in the middle of a lesson. Want to carry on, or is there something else on your mind?`;
+  if (u.drill_id) return `Hi again${nn}! We're partway through a practice drill. Shall we carry on, or would you rather talk about something else?`;
+  const h = Number(new Intl.DateTimeFormat("en-ZA", { hour: "numeric", hourCycle: "h23", timeZone: "Africa/Johannesburg" }).format(new Date()));
+  const part = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+  const options = [
+    `Hi again${nn}! Is there anything in particular you want to learn about?`,
+    `${part}${nn}! What would you like to work on today: a customer, a tricky reply, or something new to learn?`,
+    `Hey${nn}, good to hear from you. What's on your mind?`,
+    `Hi${nn}! Anything you want to dig into right now?`,
+  ];
+  return options[Math.floor(Math.random() * options.length)];
+}
+
 async function showMenu(u: WaUser, streak = 0) {
   await sendList(u.phone, `What do you need${streak > 1 ? `? 🔥 ${streak} days in a row` : "?"}`, "Open menu", MENU_ROWS);
 }
@@ -262,7 +283,8 @@ export async function handleIncoming(m: Incoming) {
     const upper = text.trim().toUpperCase();
     if (["STOP", "UNSUBSCRIBE"].includes(upper)) { await setTipsAndConfirm(u, false); return; }
     if (upper === "START") { await setTipsAndConfirm(u, true); return; }
-    if (["MENU", "?", "HELP", "HI", "HELLO"].includes(upper) || isMenuAsk(text)) { await showMenu(u, streak); return; }
+    if (isGreeting(text)) { await sendText(u.phone, greetingFor(u)); return; }
+    if (["MENU", "?", "HELP"].includes(upper) || isMenuAsk(text)) { await showMenu(u, streak); return; }
     if (upper === "SETTINGS") { await showSettings(u); return; }
     if (upper === "VOICE" || upper === "VOICE HELP") { await voiceHelp(u); return; }
     if (upper === "VOICE ON") { await setVoiceAndConfirm(u, true); return; }
