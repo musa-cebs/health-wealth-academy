@@ -88,7 +88,7 @@ export function trainingContext(o: { mode: string; lessonId?: string | null; dri
   } else {
     const pbs = playbooksFor(o.recentTexts);
     if (pbs.length) {
-      parts.push("DIAGNOSTIC PLAYBOOKS that match this conversation. Build the *Ask your customer* questions from these and keep each question's purpose in brackets:");
+      parts.push("DIAGNOSTIC PLAYBOOKS that match this conversation. Build the *Ask your customer* questions from these and keep each question's purpose in brackets. PRODUCT RULE WHEN MORE THAN ONE MATCHES: the products come from the ONE playbook that matches what the customer WANTS help with (the goal, for example stress, sleep, energy, weight). A condition or medication that is only mentioned alongside it (for example 'on BP tablets') is background: use its questions if useful, but never take, list or mention its products, and never show a second 'Typical fit'. The cards, the product plan and any later mention must all name the same products.");
       for (const p of pbs) parts.push(describe(p));
     }
   }
