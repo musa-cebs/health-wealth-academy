@@ -183,11 +183,11 @@ async function listenLast(u: WaUser, locale = "en-ZA") {
 }
 
 /** Tap buttons to offer under a reply: teach, drill, listen, or stop a lesson. */
-function followUpButtons(u: WaUser, reply: string, done: boolean): Btn[] {
+function followUpButtons(u: WaUser, reply: string, done: boolean, hasCards = false): Btn[] {
   if (done || u.drill_id) return [];
   if (u.lesson_id) return [{ id: "act_done", title: "Stop lesson" }];
   const listen = voiceConfigured();
-  if (u.mode !== "quick" && /Coach's note|\*Try it:\*/i.test(reply)) {
+  if (u.mode !== "quick" && (hasCards || /Coach's note|\*Try it:\*/i.test(reply))) {
     return [{ id: "teach_this", title: "Teach me this" }, { id: "m_drill", title: "Drill me" }, listen ? { id: "listen", title: "🔊 Listen" } : { id: "mode_quick", title: "Quick mode" }];
   }
   return listen && reply.length > 600 ? [{ id: "listen", title: "🔊 Listen" }] : [];
@@ -223,13 +223,16 @@ async function ask(u: WaUser, member: { id: string; name: string; upline?: strin
     await remember(u.phone, "user", remembered);
     const { text, cards, after } = extractCards(reply);
     const seq: ({ text: string } | { card: (typeof cards)[number] })[] = [...splitParts(text).map((t) => ({ text: t })), ...cards.map((card) => ({ card })), ...splitParts(after).map((t) => ({ text: t }))];
-    const buttons = followUpButtons(u, reply, lessonDone || drillDone);
+    const buttons = followUpButtons(u, reply, lessonDone || drillDone, cards.length > 0);
+    const lastIsText = seq.length > 0 && "text" in seq[seq.length - 1];
     for (let i = 0; i < seq.length; i++) {
       const it = seq[i];
       if ("card" in it) await sendImage(u.phone, imageUrl(it.card.code), it.card.caption);
       else if (i === seq.length - 1 && buttons.length) await sendTextWithButtons(u.phone, it.text, buttons);
       else await sendText(u.phone, it.text);
     }
+    // A reply that ends with product cards has no text to hang the buttons on, so they follow as their own message.
+    if (buttons.length && !lastIsText) await sendButtons(u.phone, "Want to learn how to handle this customer?", buttons);
     if (text || cards.length || after) await remember(u.phone, "assistant", [text, cards.length ? `[product cards sent: ${cards.map((c) => c.code).join(", ")}]` : "", after].filter(Boolean).join("\n"));
     if (cards.length && !u.lesson_id && !u.drill_id) await saveScenario(u.phone, remembered);
     if (opts.viaVoice && u.voice_reply) await speak(u, splitParts(text)[0] ?? splitParts(after)[0] ?? "", opts.locale ?? "en-ZA");
