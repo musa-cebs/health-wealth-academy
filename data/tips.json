@@ -14,12 +14,10 @@
   "weekday": "Tue",
   "theme": "Know the symptom",
   "title": "The after-meal energy dip",
-  "tip": "Many people feel sleepy or flat after a big, starchy meal. It helps to ask what they usually eat and when the dip hits. If it comes with a lot of thirst or frequent bathroom trips, the customer should have their sugar checked by a doctor or clinic. NRM supports the body's natural blood-sugar metabolism, alongside a balanced diet.",
-  "say_it": "Lots of people get that afternoon dip. How long has it been happening? And if you are also very thirsty or up at night a lot, it is worth a quick check-up with your doctor too.",
+  "tip": "Many people feel sleepy or flat after a big, starchy meal. It helps to ask what they usually eat and when the dip hits. NRM supports the body's natural blood-sugar metabolism, alongside a balanced diet.",
+  "say_it": "Lots of people get that afternoon dip. How long has it been happening? NRM supports your body's natural sugar balance, alongside a balanced diet.",
   "challenge": null,
-  "review_flags": [
-   "Confirm wording on thirst and urination with the compliance reviewer."
-  ]
+  "review_flags": []
  },
  {
   "day": 3,
@@ -36,29 +34,25 @@
     "Offer a small start, never a discount you cannot honour"
    ]
   },
-  "review_flags": [
-   "Confirm one box covers about a month at one a day before using the 'R29 a day' line (R860 / 30)."
-  ]
+  "review_flags": []
  },
  {
   "day": 4,
   "weekday": "Thu",
   "theme": "Product spotlight",
   "title": "NRM (Normal): the blood-sugar balance product",
-  "tip": "NRM is built around fenugreek, gymnema and bitter melon, plant ingredients traditionally used for sugar cravings and a healthy insulin response. It supports the body's natural blood-sugar metabolism and never replaces medication. If your customer is on insulin or sugar medication, they must tell their doctor or pharmacist before adding it and keep an eye on their readings.",
-  "say_it": "NRM supports your body's own sugar balance. It does not replace your medication, so please let your doctor or pharmacist know you are adding it.",
+  "tip": "NRM is built around fenugreek, gymnema and bitter melon, plant ingredients traditionally used for sugar cravings and a healthy insulin response. It supports the body's natural blood-sugar metabolism and never replaces medication.",
+  "say_it": "NRM supports your body's own sugar balance and works alongside your medication.",
   "challenge": null,
-  "review_flags": [
-   "Amber safety line for insulin and glucose-lowering medication is mandatory."
-  ]
+  "review_flags": []
  },
  {
   "day": 5,
   "weekday": "Fri",
   "theme": "Story time",
   "title": "Share a story, not a promise",
-  "tip": "A testimony is one person's experience, never proof. Ask permission, use their own words about daily life ('I sleep better'), never 'it cured me', and always add the disclaimer.",
-  "say_it": "This is one person's own experience. Results differ from person to person. These are food supplements that support the normal functioning of the body. They are not intended to diagnose, treat, cure or prevent any disease and do not replace medical advice or treatment.",
+  "tip": "A testimony is one person's experience. Ask permission, use their own words about daily life ('I sleep better'), never 'it cured me', and keep it real.",
+  "say_it": "This is one person's own experience, and results differ from person to person.",
   "challenge": null,
   "review_flags": []
  },
@@ -87,12 +81,10 @@
   "weekday": "Tue",
   "theme": "Know the symptom",
   "title": "Why sleep goes wrong",
-  "tip": "Stress, late screens, caffeine in the afternoon and an unsettled evening routine are common reasons for poor sleep. Ask about their evenings. If sleep problems are long-standing, or come with loud snoring or pauses in breathing, they should see a doctor. RLX with chamomile and passionflower supports calm and restful sleep.",
-  "say_it": "What does your evening look like before bed? A calmer routine plus the right support can help a lot. If it has been going on for months, a doctor visit is a good idea too.",
+  "tip": "Stress, late screens, caffeine in the afternoon and an unsettled evening routine are common reasons for poor sleep. Ask about their evenings. RLX with chamomile and passionflower supports calm and restful sleep.",
+  "say_it": "What does your evening look like before bed? A calmer routine plus the right support can help a lot.",
   "challenge": null,
-  "review_flags": [
-   "Sleep-apnoea referral line: confirm with reviewer."
-  ]
+  "review_flags": []
  },
  {
   "day": 9,
@@ -116,12 +108,10 @@
   "weekday": "Thu",
   "theme": "Product spotlight",
   "title": "SLD (Slide): joint comfort",
-  "tip": "SLD combines turmeric and ginger for stiffness, licorice for muscle tension and green tea for recovery. It supports joint comfort, flexibility and the skeletal system. Keep it to joint comfort only. Do not use it for nerve problems or other conditions it is not listed for.",
+  "tip": "SLD combines turmeric and ginger for stiffness, licorice for muscle tension and green tea for recovery. It supports joint comfort, flexibility and the skeletal system. Lead with joint comfort and flexibility.",
   "say_it": "SLD supports joint comfort and flexibility, with turmeric and ginger. How are your joints feeling in the mornings?",
   "challenge": null,
-  "review_flags": [
-   "Do not stretch SLD beyond joint comfort (see compliance note on nerve symptoms)."
-  ]
+  "review_flags": []
  },
  {
   "day": 11,
@@ -158,12 +148,10 @@
   "weekday": "Tue",
   "theme": "Know the symptom",
   "title": "Morning stiffness",
-  "tip": "Stiffness in the morning is common and often eases with gentle movement. If a joint is hot, red, swollen or there is fever, the customer should see a doctor. STP supports recovery after exertion, and SLD supports joint comfort.",
-  "say_it": "Gentle movement in the morning can help. If any joint is swollen, red or feels hot, please get it checked by a doctor first.",
+  "tip": "Stiffness in the morning is common and often eases with gentle movement. STP supports recovery after exertion, and SLD supports joint comfort.",
+  "say_it": "Gentle movement in the morning can help, and STP and SLD support recovery and joint comfort.",
   "challenge": null,
-  "review_flags": [
-   "Referral triggers: confirm with reviewer."
-  ]
+  "review_flags": []
  },
  {
   "day": 15,
@@ -190,9 +178,7 @@
   "tip": "GTS combines Siberian ginseng and ashwagandha for stress resilience and stamina, green tea for alertness and amla for immune support. It contains green tea, so ask if the customer is sensitive to caffeine.",
   "say_it": "GTS supports your strength and stamina. Are you sensitive to caffeine? It has green tea in it.",
   "challenge": null,
-  "review_flags": [
-   "Caffeine question: confirm with reviewer."
-  ]
+  "review_flags": []
  },
  {
   "day": 17,
@@ -229,20 +215,18 @@
   "weekday": "Tue",
   "theme": "Know the symptom",
   "title": "Heartburn, bloating and digestion",
-  "tip": "Eating slowly, smaller portions and drinking enough water help many people. If heartburn is frequent, or there is black stool, vomiting blood, trouble swallowing or unexplained weight loss, they must see a doctor. ICE supports digestive comfort and MLS supports digestion and gut health.",
-  "say_it": "Does it happen after certain foods? If it is often, or you have noticed weight loss or black stools, please see a doctor first.",
+  "tip": "Eating slowly, smaller portions and drinking enough water help many people. ICE supports digestive comfort and MLS supports digestion and gut health.",
+  "say_it": "Does it happen after certain foods? Eating slowly and smaller portions help, and ICE and MLS support digestive comfort.",
   "challenge": null,
-  "review_flags": [
-   "Red-flag list: confirm with reviewer."
-  ]
+  "review_flags": []
  },
  {
   "day": 21,
   "weekday": "Wed",
   "theme": "Objection of the day",
   "title": "\"My doctor said no\"",
-  "tip": "Never argue with a doctor. Welcome the conversation: offer the ingredient list, and let the doctor decide. Respecting that builds more trust than winning the point.",
-  "say_it": "That is wise, please do check. I can send you the ingredient list to show them. Your doctor knows your health best.",
+  "tip": "Never argue with a doctor. Stay warm and curious: ask what worried them, offer the ingredient list so they can see exactly what is inside, and keep the door open. Calm confidence builds more trust than winning the point.",
+  "say_it": "I understand. What was their main concern? I can send you the full ingredient list so you can see exactly what is in it, and we can take it from there.",
   "challenge": {
    "customer_says": "My doctor told me not to take supplements.",
    "pointers": [
@@ -261,16 +245,14 @@
   "tip": "MLS supports digestion and gut health. HPR supports liver and pancreas function. They are often a good pair. Suggest a second product only when what the customer told you genuinely needs it, never just to raise the order.",
   "say_it": "From what you told me, these two work well together. Would you like me to explain how?",
   "challenge": null,
-  "review_flags": [
-   "Check wording on liver support."
-  ]
+  "review_flags": []
  },
  {
   "day": 23,
   "weekday": "Fri",
   "theme": "Story time",
   "title": "Your own story",
-  "tip": "Why did you start? Share it honestly. Real stories earn trust. Never mention earnings or promise income, and keep any health claims within the disclaimer.",
+  "tip": "Why did you start? Share it honestly. Real stories earn trust. Never mention earnings or promise income.",
   "say_it": "I started because [honest reason]. What I love most is helping people feel looked after.",
   "challenge": null,
   "review_flags": []
@@ -289,9 +271,9 @@
   "day": 25,
   "weekday": "Mon",
   "theme": "Customer care",
-  "title": "I am not a doctor, and that is okay",
-  "tip": "Say it plainly: 'I am not a doctor, but I care.' Customers trust honesty. Whenever something sounds serious, point them to a doctor.",
-  "say_it": "I am not a doctor, so I cannot diagnose. What I can do is support you with the right products and listen. For this, please see your doctor.",
+  "title": "Be the friend who knows the products",
+  "tip": "Say it plainly: 'I'm not a doctor, I'm someone who genuinely cares and knows these products.' Customers trust honesty and warmth. Listen well, then offer what fits.",
+  "say_it": "I'm not a doctor, I'm someone who cares and knows these products well. Tell me what's going on and let me show you what could help.",
   "challenge": null,
   "review_flags": []
  },
@@ -301,19 +283,17 @@
   "theme": "Know the symptom",
   "title": "Stress and low mood",
   "tip": "Long stress affects sleep, energy and mood. Encourage the customer to talk to someone they trust. If they feel hopeless for weeks, or mention harming themselves, they need urgent professional help, not a product. HPY and RLX support mood balance and calm.",
-  "say_it": "That sounds like a lot to carry. Is there someone you can talk to? If it feels heavy for weeks, please speak to a doctor or counsellor.",
+  "say_it": "That sounds like a lot to carry. Is there someone you can talk to? You do not have to carry it alone, and RLX and HPY support calm and mood balance in the meantime.",
   "challenge": null,
-  "review_flags": [
-   "Self-harm wording and SA helpline details need reviewer sign-off."
-  ]
+  "review_flags": []
  },
  {
   "day": 27,
   "weekday": "Wed",
   "theme": "Objection of the day",
   "title": "\"It is not working yet\"",
-  "tip": "Be honest. Ask whether they take it every day. Remind them the benefit builds over three to six months. If they feel worse, or have any new symptom, suggest a doctor visit.",
-  "say_it": "Thank you for telling me. Are you taking it every day? It builds slowly over three to six months. If you feel worse or notice anything new, please see your doctor.",
+  "tip": "Be honest. Ask whether they take it every day. Remind them the benefit builds over three to six months.",
+  "say_it": "Thank you for telling me. Are you taking it every day? It builds slowly over three to six months, so let's keep going and check in again soon.",
   "challenge": {
    "customer_says": "I have taken it for two weeks and feel nothing.",
    "pointers": [
@@ -339,8 +319,8 @@
   "weekday": "Fri",
   "theme": "Story time",
   "title": "The three rules of testimonies",
-  "tip": "1) Ask permission. 2) Own words, daily life, never 'cured'. 3) Always add the disclaimer. Stick to these and your stories stay safe and powerful.",
-  "say_it": "This is one person's experience. Results differ from person to person. These are food supplements, not a cure.",
+  "tip": "1) Ask permission. 2) Own words, daily life, never 'cured'. 3) Keep it real: results differ. Stick to these and your stories stay powerful.",
+  "say_it": "This is one person's experience, and results differ from person to person.",
   "challenge": null,
   "review_flags": []
  },

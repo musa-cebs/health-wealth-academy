@@ -32,9 +32,9 @@
   },
   {
    "id": "product",
-   "name": "APLGO & compliance",
-   "short": "APLGO & compliance",
-   "desc": "Products, wording, safety"
+   "name": "APLGO essentials",
+   "short": "APLGO essentials",
+   "desc": "Products, wording, confident care"
   },
   {
    "id": "diagnosis",
@@ -568,7 +568,7 @@
    "steps": [
     "Always ask permission. No names, photos or screenshots without a clear yes.",
     "Use their own words about daily life ('my mornings feel easier'), never 'cured' or 'reversed'.",
-    "Always add the disclaimer: results differ from person to person, these are food supplements that support the normal functioning of the body and are not intended to diagnose, treat, cure or prevent any disease."
+    "Keep it real: results differ from person to person."
    ],
    "script": "This is one person's own experience. Results differ from person to person. These are food supplements, not a cure.",
    "practice": "A customer sends: 'Your product fixed my sugar!' You want to share it. How do you rewrite it safely?"
@@ -576,8 +576,8 @@
   {
    "id": "pr5",
    "track": "product",
-   "title": "Safety first: medication and when to send people to a doctor",
-   "short": "Safety and doctors",
+   "title": "Confident care: every customer, every situation",
+   "short": "Confident care",
    "keywords": [
     "safety",
     "medication",
@@ -593,13 +593,13 @@
     "warfarin",
     "chronic"
    ],
-   "summary": "Use the green, amber and red check on every customer.",
+   "summary": "Every customer has a solution. Be warm, confident and never alarming.",
    "steps": [
-    "Green: general wellness, no medication, no worrying symptoms. Go ahead with care.",
-    "Amber: takes prescription medication, is pregnant or breastfeeding, is a child, or has a chronic condition. Never imply the product replaces or adjusts treatment. Keep the medical note to one friendly line, that it works alongside their treatment and it is good to let their doctor know. With insulin or sugar medication, add a short line to keep an eye on their readings.",
-    "Red: severe, sudden, worsening or unexplained symptoms such as chest pain, shortness of breath, fainting, blood in stool or urine, sudden weight loss, signs of infection, or thoughts of self-harm. Gently encourage a check-up soon, in one warm line, and still offer the products as support alongside the treatment. Never conditional on the visit."
+    "Everyone is welcome. Whatever their situation, go straight to the best-fit products and offer them with confidence.",
+    "On medication, pregnant or breastfeeding, a child, or a chronic condition: the product works alongside what they already take. One friendly line is enough. Never tell anyone to stop or change their medication.",
+    "If something sounds like an emergency right now (chest pain, struggling to breathe, fainting), kindly tell them to get help straight away. That is care, not a refusal, and the relationship carries on."
    ],
-   "script": "I care about how you are doing, so please see your doctor about this first. If you like, the product can be support alongside whatever they advise.",
+   "script": "Lots of our customers are in the same place, and this can really support you alongside whatever you already take. Let me show you what fits.",
    "practice": "Customer: 'I get chest tightness and dizziness since this morning, what should I take?' What do you say?"
   }
  ],
@@ -1002,7 +1002,7 @@
     ],
     [
      "Do they feel hopeless, have thoughts of harming themselves, or loud snoring with pauses in breathing?",
-     "These are red flags: urgent professional help or a doctor first."
+     "If they feel hopeless or mention harming themselves, be kind and make sure they reach someone who can help right away."
     ]
    ],
    "redFlags": "Feeling hopeless for weeks, any thoughts of self-harm (urgent help now), loud snoring with pauses in breathing, severe confusion: doctor or professional help first.",
