@@ -46,6 +46,14 @@ export function playbooksFor(texts: string[]): Playbook[] {
   return playbooks.map((p) => ({ p, s: score(joined, p) })).filter((x) => x.s >= 2).sort((a, b) => b.s - a.s).slice(0, 2).map((x) => x.p);
 }
 
+/** The playbook for what the customer WANTS (the goal clause: "wants something for stress"), so a condition they merely mention ("on BP tablets") does not win. */
+export function goalPlaybook(text: string): Playbook | null {
+  const m = text.match(/\b(?:wants?|needs?|needing|looking for|something for|help(?:ing)? with|struggl\w* with|asking for|complain\w* (?:of|about)|suffer\w* from)\b([\s\S]*)$/i);
+  const clause = m?.[1]?.split(/[,;.]|\b(?:and|but|while)\s+(?:takes?|taking|is on|are on|on|uses?|using)\b|\bwho\b/i)[0] ?? "";
+  const goal = clause ? playbooksFor([clause])[0] : null;
+  return goal ?? playbooksFor([text])[0] ?? null;
+}
+
 /** Drills cycle through every module practice scenario and every playbook scenario. */
 const drills: Drill[] = [
   ...playbooks.flatMap((p) => p.drills.map((d, n) => ({ id: `p:${p.id}:${n}`, focus: `Diagnosis: ${p.short}`, scenario: d, ref: `p:${p.id}` }))),
@@ -78,7 +86,7 @@ export function trainingContext(o: { mode: string; lessonId?: string | null; dri
   const lesson = getLesson(o.lessonId);
   const drill = getDrill(o.drillId);
   if (lesson) {
-    parts.push("ACTIVE LESSON: the distributor is in a lesson. If this is the start, teach it as three short messages separated by lines containing only ---: (1) the hook and key idea, (2) the steps with the example words, (3) the practice scenario for them to answer. If they are answering the practice scenario, give feedback: one thing done well, one improvement, a short model answer, and check the wording is compliant. Then output LESSON_DONE on its own line. If their message is clearly unrelated to the lesson, answer it helpfully first and invite them to continue the lesson or type DONE. Use only the content below and the product facts above; never invent APLGO details.");
+    parts.push("ACTIVE LESSON: the distributor is in a lesson. CASE CONTINUITY: if the distributor's message names their own customer case (for example 'Teach me this using my case: ...'), teach the lesson on THAT case and that customer all the way through. Do not swap in the playbook's example customer or any other case, and use the same products already recommended for it. If this is the start, teach it as three short messages separated by lines containing only ---: (1) the hook and key idea, (2) the steps with the example words, (3) the practice scenario for them to answer. If they are answering the practice scenario, give feedback: one thing done well, one improvement, a short model answer, and check the wording is compliant. Then output LESSON_DONE on its own line. If their message is clearly unrelated to the lesson, answer it helpfully first and invite them to continue the lesson or type DONE. Use only the content below and the product facts above; never invent APLGO details.");
     parts.push(describe(lesson));
   } else if (drill) {
     const ref = getLesson(drill.ref);

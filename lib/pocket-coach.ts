@@ -5,7 +5,7 @@ import { fetchMedia, fetchMediaBuffer, markRead, sendButtons, sendImage, sendLis
 import { dailyVoiceLimit, synthesize, transcribe, voiceConfigured } from "@/lib/voice";
 import { extractCards, imageUrl, splitParts, trimToComplete } from "@/lib/product-cards";
 import { bumpDrill, firstSeen, getUser, history, remember, saveScenario, saveUser, setActivity, setMode, setTipDay, setTips, setVoiceReply, takeVoiceCredit, touch, type WaUser } from "@/lib/wa-store";
-import { allTracks, drillAt, drillCount, getLesson, itemsInTrack, isPlaybook, lessonId, playbooksFor, searchLesson, trackById, trainingContext, type Item } from "@/lib/training";
+import { allTracks, drillAt, drillCount, getLesson, itemsInTrack, isPlaybook, goalPlaybook, lessonId, playbooksFor, searchLesson, trackById, trainingContext, type Item } from "@/lib/training";
 import { nextDay, practiseSeed, sayItText, tipFor, tipText } from "@/lib/tips";
 
 const WELCOME = (name: string) =>
@@ -130,10 +130,10 @@ async function showTrack(u: WaUser, trackId: string) {
     itemsInTrack(trackId).map((i) => ({ id: `l:${lessonId(i)}`, title: i.short, description: (isPlaybook(i) ? i.title : i.summary) })));
 }
 
-async function startLesson(u: WaUser, member: Member, item: Item) {
+async function startLesson(u: WaUser, member: Member, item: Item, theCase?: string) {
   await setActivity(u.phone, { lesson: lessonId(item) });
   u.lesson_id = lessonId(item); u.drill_id = null;
-  const seed = `Teach me: ${item.title}`;
+  const seed = theCase ? `Teach me this using my case: "${theCase.slice(0, 400)}". Keep this same customer and the same products we already discussed.` : `Teach me: ${item.title}`;
   await ask(u, member, [{ type: "text", text: seed }], seed);
 }
 
@@ -324,8 +324,8 @@ export async function handleIncoming(m: Incoming) {
     if (id === "teach_this") {
       const recent = (await history(u.phone, 8)).filter((t) => t.role === "user").map((t) => t.content);
       const topic = u.last_scenario ?? recent[recent.length - 1] ?? "";
-      const item = playbooksFor([topic, ...recent.slice(-2)])[0] ?? searchLesson(topic);
-      if (item) await startLesson(u, member!, item); else await showTracks(u);
+      const item = goalPlaybook(topic) ?? searchLesson(topic);
+      if (item) await startLesson(u, member!, item, topic); else await showTracks(u);
       return;
     }
     if (id === "tip_today" || id === "m_tip") { await sendNextTip(u); return; }
