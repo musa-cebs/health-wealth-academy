@@ -53,9 +53,11 @@ export async function sendNextTip(u: WaUser) {
 
 type Btn = { id: string; title: string };
 
-/** "menu", "send menu", "show me the menu please", "options"... all open the tap menu. */
-const MENU_ASK = /^(?:(?:please|pls)\s+)?(?:(?:send|show|open|give|get)\s+)?(?:me\s+)?(?:the\s+|your\s+|a\s+)?(?:main\s+)?(?:menu|options|commands)(?:\s+(?:please|pls))?[.!?]*$/i;
-export const isMenuAsk = (t: string) => MENU_ASK.test(t.trim());
+/** Any short message that mentions the menu ("menu", "send menu", "can I see the menu please") opens the tap menu. Longer messages go to the coach. */
+export const isMenuAsk = (t: string) => {
+  const x = t.trim();
+  return /\b(menu|options)\b/i.test(x) && x.split(/\s+/).length <= 8;
+};
 
 async function showMenu(u: WaUser, streak = 0) {
   await sendList(u.phone, `What do you need${streak > 1 ? `? 🔥 ${streak} days in a row` : "?"}`, "Open menu", MENU_ROWS);
