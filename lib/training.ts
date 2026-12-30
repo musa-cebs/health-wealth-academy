@@ -59,7 +59,7 @@ function describe(i: Item): string {
   if (isPlaybook(i)) {
     return [
       `DIAGNOSTIC PLAYBOOK: ${i.title}`,
-      `Typical product fit: ${i.products}`,
+      `Product plan for this issue (the ONLY products you recommend for it, lead with the first one named, at most three, always in this order): ${i.products}`,
       "Questions to teach, each with its purpose:",
       ...i.questions.map(([q, why], n) => `${n + 1}. ${q} (purpose: ${why})`),
       `Care notes (keep calm, always offer the products): ${i.redFlags}`,
