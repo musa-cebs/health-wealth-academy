@@ -53,6 +53,10 @@ export async function sendNextTip(u: WaUser) {
 
 type Btn = { id: string; title: string };
 
+/** "menu", "send menu", "show me the menu please", "options"... all open the tap menu. */
+const MENU_ASK = /^(?:(?:please|pls)\s+)?(?:(?:send|show|open|give|get)\s+)?(?:me\s+)?(?:the\s+|your\s+|a\s+)?(?:main\s+)?(?:menu|options|commands)(?:\s+(?:please|pls))?[.!?]*$/i;
+export const isMenuAsk = (t: string) => MENU_ASK.test(t.trim());
+
 async function showMenu(u: WaUser, streak = 0) {
   await sendList(u.phone, `What do you need${streak > 1 ? `? 🔥 ${streak} days in a row` : "?"}`, "Open menu", MENU_ROWS);
 }
@@ -243,9 +247,10 @@ export async function handleIncoming(m: Incoming) {
     member = access.member;
     u = await saveUser({ phone: m.from, member_id: member.id, name: member.name, upline: member.upline ?? "" });
     // Greet first-timers who just say hello; anyone who already asks or taps something gets answered straight away.
-    if (m.kind === "text" && ["", "HI", "HELLO", "HEY", "MENU", "?", "HELP", "START"].includes(upper)) {
+    if (m.kind === "text" && (["", "HI", "HELLO", "HEY", "MENU", "?", "HELP", "START"].includes(upper) || isMenuAsk(text))) {
       await sendText(m.from, WELCOME(member.name));
       await sendButtons(m.from, TIPS_OFFER, [{ id: "tips_yes", title: "Yes, daily tips" }, { id: "tips_no", title: "Not now" }]);
+      await showMenu(u, await touch(u));
       return;
     }
   }
@@ -255,7 +260,7 @@ export async function handleIncoming(m: Incoming) {
     const upper = text.trim().toUpperCase();
     if (["STOP", "UNSUBSCRIBE"].includes(upper)) { await setTipsAndConfirm(u, false); return; }
     if (upper === "START") { await setTipsAndConfirm(u, true); return; }
-    if (["MENU", "?", "HELP", "HI", "HELLO"].includes(upper)) { await showMenu(u, streak); return; }
+    if (["MENU", "?", "HELP", "HI", "HELLO"].includes(upper) || isMenuAsk(text)) { await showMenu(u, streak); return; }
     if (upper === "SETTINGS") { await showSettings(u); return; }
     if (upper === "VOICE" || upper === "VOICE HELP") { await voiceHelp(u); return; }
     if (upper === "VOICE ON") { await setVoiceAndConfirm(u, true); return; }
