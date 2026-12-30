@@ -38,6 +38,14 @@ const yesterday = () => new Date(Date.now() - 86_400_000).toISOString().slice(0,
 // Without DATABASE_URL the store lives in memory: fine for local testing, but it is lost between serverless invocations.
 const mem = { users: new Map<string, WaUser>(), seen: new Set<string>(), hist: new Map<string, Turn[]>() };
 
+/** Tester reset: forget this one number completely (profile, settings, chat history) so its next message is treated as brand new. */
+export async function resetUser(phone: string): Promise<void> {
+  const sql = await conn();
+  if (!sql) { mem.users.delete(phone); mem.hist.delete(phone); return; }
+  await sql`delete from wa_history where phone = ${phone}`;
+  await sql`delete from wa_users where phone = ${phone}`;
+}
+
 /** True the first time a WhatsApp message id is seen, so Meta's retries are ignored. */
 export async function firstSeen(msgId: string): Promise<boolean> {
   const sql = await conn();

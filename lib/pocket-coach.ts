@@ -4,7 +4,7 @@ import { verifyMember } from "@/lib/members";
 import { fetchMedia, fetchMediaBuffer, markRead, sendButtons, sendImage, sendList, sendText, sendVoice, type Incoming } from "@/lib/wa";
 import { dailyVoiceLimit, synthesize, transcribe, voiceConfigured } from "@/lib/voice";
 import { extractCards, imageUrl, splitParts, trimToComplete } from "@/lib/product-cards";
-import { bumpDrill, firstSeen, getUser, history, remember, saveScenario, saveUser, setActivity, setMode, setTipDay, setTips, setVoiceReply, takeVoiceCredit, touch, type WaUser } from "@/lib/wa-store";
+import { bumpDrill, firstSeen, resetUser, getUser, history, remember, saveScenario, saveUser, setActivity, setMode, setTipDay, setTips, setVoiceReply, takeVoiceCredit, touch, type WaUser } from "@/lib/wa-store";
 import { allTracks, drillAt, drillCount, getLesson, itemsInTrack, isPlaybook, goalPlaybook, lessonId, playbooksFor, searchLesson, trackById, trainingContext, type Item } from "@/lib/training";
 import { nextDay, practiseSeed, sayItText, tipFor, tipText } from "@/lib/tips";
 
@@ -279,6 +279,12 @@ export async function handleIncoming(m: Incoming) {
       await showMenu(u, await touch(u));
       return;
     }
+  }
+  // Testers (pilot numbers only) can type RESET to wipe their own record and start as a brand-new user.
+  if (upper === "RESET" && u.member_id === "pilot") {
+    await resetUser(m.from);
+    await sendText(m.from, "Done. I've cleared everything for this number. Send any message and I'll treat you as brand new.");
+    return;
   }
   const streak = await touch(u);
 
